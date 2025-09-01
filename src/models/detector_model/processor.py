@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
 class TrainingProcessor:
-    def __init__(self, classes, input_size=448, grid_size=7, num_anchors=1):
+    def __init__(self, classes, input_size=224, grid_size=7, num_anchors=1):
         """
         Initialize training data processor
         
@@ -36,7 +36,7 @@ class TrainingProcessor:
         self.val_transforms = transforms.Compose([
             transforms.Resize((input_size, input_size)),
             transforms.ToTensor(),
-            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+            transforms.Normalize(mean=self.transform_mean, std=self.transform_std)
         ])
     
     def extract_json_object(self, json):
@@ -244,9 +244,9 @@ class TrainingProcessor:
         original_size = image.size
         
         # # Apply augmentations if training
-        # if apply_augmentation:
+        if apply_augmentation:
         #     image, bboxes = self.apply_horizontal_flip(image, bboxes)
-        #     image, bboxes = self.apply_random_crop(image, bboxes)
+            image, bboxes = self.apply_random_crop(image, bboxes)
         
         # Apply transforms
         if apply_augmentation:

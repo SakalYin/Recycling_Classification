@@ -89,9 +89,9 @@ class ObjectDetectionLoss(nn.Module):
         
         return {
             "total": weighted_total,
-            "ciou": avg_ciou * self.bbox_loss_weight,
-            "objectness": avg_obj * self.obj_loss_weight,
-            "classification": avg_cls * self.cls_loss_weight,
+            "ciou": avg_ciou,
+            "objectness": avg_obj,
+            "classification": avg_cls,
             "positive_objectness": avg_pos_obj
         }
     
